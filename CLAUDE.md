@@ -18,8 +18,18 @@ they go — prioritize clarity and idiomatic Python over cleverness.
   `astropy.units`.
 - `plotly` — renders the interactive 3D map (`star_map.py`). Opens in a
   browser tab via `figure.show()`.
-- Standard library only otherwise (`dataclasses`, `math`, `logging`) — no
-  `pandas` unless separately approved, to keep the dependency surface small.
+- Standard library only otherwise (`dataclasses`, `math`, `base64`, `logging`)
+  — no `pandas`/`Pillow`/etc. unless separately approved, to keep the
+  dependency surface small.
+
+### Galaxy backdrop
+- `galaxy_background.py` generates the nebula backdrop as plain SVG text (an
+  SVG noise filter + color lookup tables), base64-encoded and shown via
+  Plotly's `layout.images` as a page-level background image.
+- This is a genuinely fixed background (doesn't rotate with the 3D scene) —
+  a `go.Surface` trace was tried first but lives inside the 3D scene's
+  coordinate space, so it rotated along with everything else regardless of
+  its shape (sphere or flat). Only a page-level image stays put.
 
 ### Solar system data
 - Source: Astropy's builtin low-precision ephemeris, computed at runtime for
